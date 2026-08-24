@@ -1,6 +1,6 @@
 # Analiza wpływu Erlinga Haalanda na wyniki drużyny — Python / SQL
 
-Analiza obejmuje 31 meczów Manchesteru City z sezonu 2024/25 Premier League, w których Erling Haaland wystąpił. Użyto języka Python, biblioteki pandas oraz bazy SQLite w celu zbadania relacji między bramkami zdobytymi przez Erlinga Haalanda a wynikami drużyny Manchester City. Zbudowano metryki oparte na SQL dotyczące wskaźnika zwycięstw (win rate), punktów na mecz oraz zdobytych goli. Dokonano segmentacji przeciwników na podstawie ich pozycji w lidze oraz utworzono wizualizacje danych w bibliotece Matplotlib.
+Analiza obejmuje 31 meczów Manchesteru City z sezonu 2024/25 Premier League, w których Erling Haaland wystąpił. Celem projektu było zbadanie zależności między zdobywaniem przez niego bramek a wynikami zespołu. Dane przygotowano i połączono przy użyciu biblioteki pandas, następnie zapisano je w bazie SQLite i przeanalizowano za pomocą SQL. Wyniki przedstawiono za pomocą wizualizacji wykonanych w Matplotlib.
 
 ## 🎯 Pytania badawcze
 * Czy Manchester City wygrywa częściej, gdy Haaland strzela gola?
@@ -12,7 +12,7 @@ Analiza obejmuje 31 meczów Manchesteru City z sezonu 2024/25 Premier League, w 
 ## 🛠️ Metodologia
 1. **Zbieranie i czyszczenie danych**: Połączono dane meczowe zawodnika i drużyny przy użyciu biblioteki `pandas`.
 2. **Integracja z bazą danych**: Załadowano oczyszczone dane do lokalnej bazy `SQLite`.
-3. **Analiza danych**: Wykorzystano zapytania SQL (`GROUP BY`, `CASE`), aby wyodrębnić kluczowe metryki efektywności.
+3. **Analiza danych**: Wykorzystano zapytania SQL (`SUM`, `AVG`, `COUNT`, `GROUP BY`, `CASE`), aby wyodrębnić kluczowe metryki efektywności.
 4. **Wizualizacja danych**: Utworzono wykresy słupkowe i kołowe za pomocą `matplotlib` w celu zilustrowania wyników.
 
 ## 📊 Wyniki
@@ -29,6 +29,13 @@ Na podstawie przeprowadzonej analizy można zauważyć wyraźną zależność mi
 Analiza pokazuje również, że skuteczność Haalanda była niższa w meczach przeciwko zespołom z czołowej szóstki ligi niż przeciwko drużynom z dolnej części tabeli.
 
 Należy jednak zaznaczyć, że analiza przedstawia zależności, a nie związki przyczynowo-skutkowe. Na wynik meczu wpływa wiele innych czynników, takich jak siła przeciwnika, forma zespołu, kontuzje, kartki czy przebieg spotkania. Dodatkowo analiza obejmuje 31 meczów, dlatego wyniki należy interpretować z ostrożnością.
+## ⚠️ Ograniczenia
+
+- Analiza obejmuje tylko 31 meczów, w których Haaland wystąpił.
+- Segmentacja przeciwników została oparta na ich końcowej pozycji w tabeli Premier League 2024/25.
+- Analiza pokazuje zależności, ale nie dowodzi związku przyczynowo-skutkowego.
+- Nie uwzględniono m.in. siły przeciwnika w momencie meczu, kontuzji, czerwonych kartek ani zmian taktycznych.
+- Analiza obejmuje tylko i wyłącznie mecze Premier League
 
 ## 📈 Wizualizacje
 ![Win Rate](charts/ManCity_win_rate.png)
@@ -51,14 +58,22 @@ Należy jednak zaznaczyć, że analiza przedstawia zależności, a nie związki 
 Dane dotyczące występów Erlinga Haalanda oraz wyników Manchesteru City pochodzą z serwisu FBref:
 * [Terminarz i wyniki Manchesteru City](https://fbref.com/en/squads/b8fd03ef/2024-2025/matchlogs/c9/schedule/Manchester-City-Scores-and-Fixtures-Premier-League)
 * [Statystyki meczowe Erlinga Haalanda](https://fbref.com/en/players/1f44ac21/matchlogs/2024-2025/c9/Erling-Haaland-Match-Logs)
+
+
+## ▶️ Jak uruchomić
+1. Zainstaluj wymagane biblioteki:
+```bash
+pip install -r requirements.txt
+python analysis.py
+```
+
 ## 📁 Struktura projektu
 
+```text
 haaland-analysis/
-│
 ├── data/
 │   ├── haaland.csv
 │   └── matches.csv
-│
 ├── charts/
 │   ├── goals_per_match.png
 │   ├── haaland_goals_per_opponent.png
@@ -67,7 +82,8 @@ haaland-analysis/
 │   ├── points_per_match.png
 │   ├── share_of_ManCity_goals.png
 │   └── top_scoring_opponents.png
-│
 ├── analysis.py
-├── haaland_analysis.db
-└── README.md
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
